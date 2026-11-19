@@ -1,11 +1,12 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useCart } from "@/context/CartContext";
 
 export default function Header() {
+  const locale = useLocale();
   const t = useTranslations("Common");
   const { totalItems, isReady } = useCart();
 
@@ -13,8 +14,8 @@ export default function Header() {
     <header className="border-b bg-white sticky top-0 z-50">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Логотип */}
-        <Link href="/" className="text-xl font-bold tracking-tight">
-          SneakerStore
+        <Link href={`/${locale}`} className="text-xl font-bold text-gray-900 hover:text-gray-700">
+            SneakerStore
         </Link>
 
         {/* Навигация */}
