@@ -11,10 +11,11 @@ export default function Header() {
   const { totalItems, isReady } = useCart();
 
   return (
+    
     <header className="border-b bg-white sticky top-0 z-50">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Логотип */}
-        <Link href={`/${locale}`} className="text-xl font-bold text-gray-900 hover:text-gray-700">
+        <Link href="/" className="text-xl font-bold text-gray-900 hover:text-gray-700">
             SneakerStore
         </Link>
 
@@ -50,5 +51,6 @@ export default function Header() {
         </div>
       </div>
     </header>
+    
   );
 }
