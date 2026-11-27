@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { verifyWebhookSignature } from "@/lib/wayforpay";
+import CryptoJS from "crypto-js";
 
 export async function POST(request: NextRequest) {
   try {
@@ -75,9 +76,7 @@ export async function POST(request: NextRequest) {
     // WayForPay ожидает специальный ответ
     // Согласно документации нужно вернуть подтверждение
     const time = Math.floor(Date.now() / 1000);
-    const responseSignature = require("crypto-js")
-      .HmacMD5(`${orderReference};accept;${time}`, secretKey)
-      .toString();
+    const responseSignature = CryptoJS.HmacMD5(`${orderReference};accept;${time}`, secretKey).toString();
 
     return NextResponse.json({
       orderReference,

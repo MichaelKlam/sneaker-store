@@ -24,7 +24,6 @@ export default function ProductCard({ product, locale }: Props) {
   const price = Number(product.price);
   const oldPrice = product.oldPrice ? Number(product.oldPrice) : null;
   const hasDiscount = oldPrice && oldPrice > price;
-  const image = product.images[0] || "/images/sneakers/placeholder-1.jpg";
 
   return (
     <Link

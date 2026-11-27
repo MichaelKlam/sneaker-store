@@ -6,7 +6,6 @@ import { useCart } from "@/context/CartContext";
 
 export default function CartPage() {
   const t = useTranslations("Cart");
-  const tCommon = useTranslations("Common");
   const locale = useLocale();
   const {
     items,

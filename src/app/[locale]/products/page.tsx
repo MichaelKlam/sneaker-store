@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale, getLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/components/product/ProductCard";
 import { Link } from "@/i18n/navigation";
@@ -13,7 +13,6 @@ export default async function ProductsPage({ params, searchParams }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations("Catalog");
-  const tCommon = await getTranslations("Common");
 
   // Получаем параметры фильтрации (пока базовые)
   const resolvedSearchParams = await searchParams;

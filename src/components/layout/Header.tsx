@@ -1,12 +1,11 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useCart } from "@/context/CartContext";
 
 export default function Header() {
-  const locale = useLocale();
   const t = useTranslations("Common");
   const { totalItems, isReady } = useCart();
 

@@ -2,14 +2,12 @@
 
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
 import { useCart } from "@/context/CartContext";
 import { Link } from "@/i18n/navigation";
 
 export default function CheckoutPage() {
   const t = useTranslations("Cart");
   const locale = useLocale() as "uk" | "ru";
-  const router = useRouter();
   const { items, totalPrice, totalItems, clearCart, isReady } = useCart();
 
   const [form, setForm] = useState({
@@ -117,9 +115,10 @@ export default function CheckoutPage() {
       clearCart();
 
       formEl.submit();
-    } catch (err: any) {
+    } catch (err) {
       console.error(err);
-      setError(err.message || "Произошла ошибка");
+      const message = err instanceof Error ? err.message : "Произошла ошибка";
+      setError(message);
       setIsSubmitting(false);
     }
   };

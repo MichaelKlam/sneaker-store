@@ -1,8 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ReactNode } from "react";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import AdminLogoutButton from "@/components/admin/AdminLogoutButton";
 
@@ -14,10 +12,6 @@ type Props = {
 export default async function AdminLayout({ children, params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-
-  // Определяем, находимся ли мы на странице логина
-  const headersList = await headers();
-  const pathname = headersList.get("x-pathname") || headersList.get("x-url") || "";
   // Более надёжный способ — проверяем через URL из referer/middleware, 
   // но для простоты используем проверку авторизации + исключение login через отдельный layout.
 

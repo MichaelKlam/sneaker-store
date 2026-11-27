@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
       // Успешный вход — перенаправляем в админку
       router.push("/admin");
       router.refresh();
-    } catch (err) {
+    } catch {
       setError("Ошибка сервера");
       setLoading(false);
     }
