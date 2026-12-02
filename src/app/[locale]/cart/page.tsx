@@ -67,8 +67,18 @@ export default function CartPage() {
                 className="flex gap-4 p-4 border border-gray-200 rounded-xl"
               >
                 {/* Изображение */}
-                <div className="w-24 h-24 bg-gray-100 rounded-lg flex items-center justify-center text-3xl flex-shrink-0">
-                  👟
+                <div className="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative">
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-3xl">
+                      👟
+                    </div>
+                  )}
                 </div>
 
                 {/* Информация */}

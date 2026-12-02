@@ -42,14 +42,24 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-gray-900">
+      <body className="min-h-full flex flex-col bg-[#e2e5e9] text-gray-900 relative">
         <NextIntlClientProvider messages={messages}>
           <CartProvider>
             <Header />
+            <div className="container mx-auto px-4 pt-6 pb-2">
+              <span 
+                className="text-[24pt] font-bold italic text-slate-950 font-sans inline-block tracking-wide"
+                style={{
+                  textShadow: "0 4px 8px rgba(15, 23, 42, 0.65), 0 2px 4px rgba(15, 23, 42, 0.4)"
+                }}
+              >
+                KlimoVStyle
+              </span>
+            </div>
             <main className="flex-1">{children}</main>
 
             {/* Простой футер */}
-            <footer className="border-t py-6 text-center text-sm text-gray-500">
+            <footer className="border-t py-6 text-center text-sm text-gray-700 bg-white/40 backdrop-blur-xs">
               © {new Date().getFullYear()} SneakerStore
             </footer>
           </CartProvider>

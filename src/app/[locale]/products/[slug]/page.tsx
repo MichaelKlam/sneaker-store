@@ -3,22 +3,26 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { Link } from "@/i18n/navigation";
 import AddToCartButton from "@/components/product/AddToCartButton";
+import Image from "next/image";
+
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
 };
 
 export default async function ProductPage({ params }: Props) {
-  const { locale, slug } = await params;
+  const { locale, rawSlug } = await params as unknown as { locale: string; rawSlug: string; slug: string };
+  const resolvedParams = await params;
+  const decodedSlug = decodeURIComponent(resolvedParams.slug);
   setRequestLocale(locale);
 
   const t = await getTranslations("Product");
   const tCatalog = await getTranslations("Catalog");
   const tCommon = await getTranslations("Common");
 
-  // Получаем товар
+  // Получаем товар с декодированным slug
   const product = await prisma.product.findUnique({
-    where: { slug },
+    where: { slug: decodedSlug },
     include: {
       category: true,
     },
@@ -42,6 +46,8 @@ export default async function ProductPage({ params }: Props) {
   const discountPercent = hasDiscount
     ? Math.round(((oldPrice! - price) / oldPrice!) * 100)
     : 0;
+
+  const mainImage = product.images[0];
 
   return (
     <div className="container mx-auto px-4 py-10">
@@ -78,19 +84,33 @@ export default async function ProductPage({ params }: Props) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
         {/* Галерея изображений */}
         <div className="space-y-4">
-          <div className="aspect-square bg-gray-100 rounded-2xl flex items-center justify-center overflow-hidden">
-            <span className="text-9xl">👟</span>
+          <div className="relative aspect-square bg-gray-100 rounded-2xl overflow-hidden">
+            {mainImage ? (
+              <img
+                src={mainImage}
+                alt={name}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                <span className="text-9xl">👟</span>
+              </div>
+            )}
           </div>
 
-          {/* Миниатюры (заглушки) */}
+          {/* Миниатюры */}
           {product.images.length > 1 && (
             <div className="grid grid-cols-4 gap-3">
-              {product.images.slice(0, 4).map((_, index) => (
+              {product.images.slice(0, 4).map((imgUrl, index) => (
                 <div
                   key={index}
-                  className="aspect-square bg-gray-100 rounded-lg flex items-center justify-center text-2xl"
+                  className="relative aspect-square bg-gray-100 rounded-lg overflow-hidden"
                 >
-                  👟
+                  <img
+                    src={imgUrl}
+                    alt={`${name} ${index + 1}`}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               ))}
             </div>

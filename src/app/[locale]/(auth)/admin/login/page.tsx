@@ -1,15 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
 
-export default function AdminLoginPage() {
+function LoginForm() {
   const locale = useLocale();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Получаем redirect из URL параметров
+  const redirect = searchParams.get("redirect") || "/admin";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,8 +36,8 @@ export default function AdminLoginPage() {
         return;
       }
 
-      // Успешный вход — перенаправляем в админку
-      router.push("/admin");
+      // Успешный вход — перенаправляем на сохранённый redirect
+      router.push(redirect);
       router.refresh();
     } catch {
       setError("Ошибка сервера");
@@ -95,3 +100,22 @@ export default function AdminLoginPage() {
     </div>
   );
 }
+
+export default function AdminLoginPage() {
+  const locale = useLocale();
+
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[70vh] flex items-center justify-center px-4">
+          <div className="text-gray-500 text-sm">
+            {locale === "uk" ? "Завантаження..." : "Загрузка..."}
+          </div>
+        </div>
+      }
+    >
+      <LoginForm />
+    </Suspense>
+  );
+}
+
