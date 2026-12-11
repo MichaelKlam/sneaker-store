@@ -173,6 +173,22 @@ export default async function ProductPage({ params }: Props) {
           )}
 
           {/* Выбор размера + кнопка "Додати в кошик" */}
+          {/* Кнопка Сравнить на странице товара */}
+          <div className="flex items-center gap-3">
+            <AddToCartButton
+              product={{
+                id: product.id,
+                slug: product.slug,
+                nameUk: product.nameUk,
+                nameRu: product.nameRu,
+                price: Number(product.price),
+                images: product.images,
+                brand: product.brand,
+                sizes: product.sizes,
+                stock: product.stock,
+              }}
+            />
+          </div>
           <AddToCartButton
             product={{
               id: product.id,

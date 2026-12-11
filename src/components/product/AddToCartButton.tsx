@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
 
 type Props = {
   product: {
@@ -11,6 +12,7 @@ type Props = {
     nameUk: string;
     nameRu: string;
     price: number;
+    oldPrice?: number | null;
     images: string[];
     brand: string | null;
     sizes: string[];
@@ -21,10 +23,14 @@ type Props = {
 export default function AddToCartButton({ product }: Props) {
   const t = useTranslations("Product");
   const { addItem } = useCart();
+  const { isInWishlist, toggleItem } = useWishlist();
+
   const [selectedSize, setSelectedSize] = useState<string>(
     product.sizes[0] || ""
   );
   const [isAdding, setIsAdding] = useState(false);
+
+  const isFav = isInWishlist(product.id);
 
   const handleAdd = () => {
     if (!selectedSize || product.stock === 0) return;
@@ -42,8 +48,21 @@ export default function AddToCartButton({ product }: Props) {
       size: selectedSize,
     });
 
-    // Небольшая анимация
     setTimeout(() => setIsAdding(false), 600);
+  };
+
+  const handleToggleWishlist = () => {
+    toggleItem({
+      productId: product.id,
+      slug: product.slug,
+      nameUk: product.nameUk,
+      nameRu: product.nameRu,
+      price: product.price,
+      oldPrice: product.oldPrice,
+      image: product.images[0] || "",
+      brand: product.brand,
+      stock: product.stock,
+    });
   };
 
   return (
@@ -70,8 +89,8 @@ export default function AddToCartButton({ product }: Props) {
         </div>
       )}
 
-      {/* Кнопки */}
-      <div className="flex flex-col sm:flex-row gap-3 pt-2">
+      {/* Кнопки Добавить в корзину + Избранное */}
+      <div className="flex items-center gap-3 pt-2">
         <button
           onClick={handleAdd}
           disabled={product.stock === 0 || !selectedSize || isAdding}
@@ -79,7 +98,21 @@ export default function AddToCartButton({ product }: Props) {
         >
           {isAdding ? "✓" : t("addToCart")}
         </button>
+
+        <button
+          onClick={handleToggleWishlist}
+          className={`w-14 h-14 border rounded-xl flex items-center justify-center text-xl transition-all shadow-sm ${
+            isFav
+              ? "border-red-500 bg-red-50 text-red-500 hover:bg-red-100"
+              : "border-gray-300 bg-white text-gray-700 hover:border-black hover:text-red-500"
+          }`}
+          aria-label={t("wishlist")}
+          title={t("wishlist")}
+        >
+          {isFav ? "❤️" : "🤍"}
+        </button>
       </div>
     </div>
   );
 }
+

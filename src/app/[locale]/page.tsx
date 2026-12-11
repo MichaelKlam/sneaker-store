@@ -52,7 +52,7 @@ export default async function HomePage({ params }: Props) {
             : "Добро пожаловать в магазин качественных кроссовок. Выберите свою пару уже сегодня."}
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/products"
             className="inline-flex items-center justify-center px-8 py-3 bg-black text-white font-medium rounded-xl hover:bg-gray-800 transition-colors shadow-md"
@@ -62,9 +62,11 @@ export default async function HomePage({ params }: Props) {
 
           <Link
             href="/cart"
-            className="inline-flex items-center justify-center px-8 py-3 border border-gray-300 font-medium rounded-xl hover:bg-gray-50 transition-colors"
+            className="inline-flex items-center justify-center w-[56px] h-[56px] p-1 bg-emerald-200 hover:bg-emerald-300 border-2 border-emerald-400 rounded-xl transition-colors shadow-md text-[#000000]"
+            aria-label={tCommon("cart")}
+            title={tCommon("cart")}
           >
-            {tCommon("cart")}
+            <span className="text-[36px] leading-none text-[#000000] font-black stroke-[3.5] drop-shadow-md">🛒</span>
           </Link>
         </div>
       </div>

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #dfe3e8;
+  --background: #DFDEE4;
   --foreground: #111827;
   --font-overused: 'Overused Grotesk', sans-serif;
   --font-lineal: 'Lineal', sans-serif;
@@ -17,7 +17,7 @@
 }
 
 body {
-  background-color: #dfe3e8;
+  background-color: #DFDEE4;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.14'/%3E%3C/svg%3E");
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
