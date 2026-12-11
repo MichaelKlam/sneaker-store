@@ -54,9 +54,9 @@ export default async function LocaleLayout({ children, params }: Props) {
                 <Header />
                 <CartDrawer />
                 <CompareBar />
-                <div className="container mx-auto px-4 pt-6 pb-2">
+                <div className="container mx-auto px-4 pt-2 mt-2 md:pt-5 md:mt-5">
                   <span 
-                    className="text-[24pt] font-bold italic text-slate-950 font-sans inline-block tracking-wide"
+                    className="text-[24pt] md:text-[38.5pt] font-bold italic text-slate-950 font-sans inline-block tracking-wide"
                     style={{
                       textShadow: "0 4px 8px rgba(15, 23, 42, 0.65), 0 2px 4px rgba(15, 23, 42, 0.4)"
                     }}

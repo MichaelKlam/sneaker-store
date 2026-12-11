@@ -141,25 +141,25 @@ export default function Header() {
               <LiveSearch />
             </div>
 
-            <div className="grid grid-cols-2 gap-2 pt-3 border-t border-emerald-600/40 text-sm font-semibold text-slate-950">
+            <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-emerald-600/40 text-sm font-semibold text-slate-950">
               <Link
                 href="/"
                 onClick={handleCloseMobile}
-                className="p-3 bg-white/95 rounded-xl border border-emerald-600/40 text-center hover:bg-white transition-colors shadow-sm font-bold text-slate-950"
+                className="py-1.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 text-center transition-colors shadow-sm font-bold text-slate-950"
               >
                 {t("home")}
               </Link>
               <Link
                 href="/products"
                 onClick={handleCloseMobile}
-                className="p-3 bg-white/95 rounded-xl border border-emerald-600/40 text-center hover:bg-white transition-colors shadow-sm font-bold text-slate-950"
+                className="py-1.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 text-center transition-colors shadow-sm font-bold text-slate-950"
               >
                 {t("catalog")}
               </Link>
               <Link
                 href="/wishlist"
                 onClick={handleCloseMobile}
-                className="p-3 bg-white/95 rounded-xl border border-emerald-600/40 flex items-center justify-center gap-2 hover:bg-white transition-colors shadow-sm font-bold text-slate-950"
+                className="py-1.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 flex items-center justify-center gap-2 transition-colors shadow-sm font-bold text-slate-950"
               >
                 <span>🤍</span>
                 <span>{t("wishlist")}</span>
@@ -172,7 +172,7 @@ export default function Header() {
               <Link
                 href="/cart"
                 onClick={handleCloseMobile}
-                className="p-3 bg-white/95 rounded-xl border border-emerald-600/40 flex items-center justify-center gap-2 hover:bg-white transition-colors shadow-sm font-bold text-slate-950"
+                className="py-1.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 flex items-center justify-center gap-2 transition-colors shadow-sm font-bold text-slate-950"
               >
                 <span>🛒</span>
                 <span>{t("cart")}</span>

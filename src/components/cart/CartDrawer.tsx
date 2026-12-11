@@ -62,7 +62,7 @@ export default function CartDrawer() {
               items.map((item) => {
                 const name = locale === "uk" ? item.nameUk : item.nameRu;
                 return (
-                  <div key={`${item.productId}-${item.size}`} className="flex gap-4 p-3 bg-gray-50 border border-gray-200 rounded-xl relative">
+                  <div key={`${item.productId}-${item.size}`} className="flex gap-4 p-3 bg-slate-300/80 border border-gray-400 rounded-xl relative shadow-sm text-gray-900">
                     <div className="w-20 h-20 bg-gray-200 rounded-lg overflow-hidden shrink-0 relative">
                       {item.image ? <img src={item.image} alt={name} className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-2xl">👟</div>}
                     </div>

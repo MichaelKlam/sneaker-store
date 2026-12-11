@@ -64,7 +64,7 @@ export default function CartPage() {
             return (
               <div
                 key={`${item.productId}-${item.size}`}
-                className="flex gap-4 p-4 border border-gray-200 rounded-xl"
+                className="flex gap-4 p-4 border border-gray-400 bg-slate-300/80 rounded-xl shadow-sm text-gray-900"
               >
                 {/* Изображение */}
                 <div className="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative">
