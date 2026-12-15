@@ -62,7 +62,7 @@ export default function ComparePage() {
                 <div className="w-28 h-28 bg-gray-100 rounded-xl overflow-hidden mb-3 shadow-inner relative">
                   <button
                     onClick={() => removeItem(item.productId)}
-                    className="absolute top-1 right-1 z-10 w-7 h-7 bg-white/95 hover:bg-white text-red-600 hover:text-red-700 rounded-full flex items-center justify-center text-xs shadow-md border border-gray-200 transition-colors"
+                    className="absolute top-1 right-1 z-10 w-[22px] h-[22px] bg-white/95 hover:bg-white text-red-600 hover:text-red-700 rounded-full flex items-center justify-center text-[10px] shadow-md border border-gray-200 transition-colors"
                     title={t("remove")}
                   >
                     ✕
