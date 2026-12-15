@@ -22,13 +22,14 @@ export default function Header() {
     <header className="bg-[linear-gradient(90deg,#38bdf8_0%,#e0f2fe_25%,#a7f3d0_75%,#34d399_100%)] sticky top-0 z-50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-2px_4px_rgba(6,78,59,0.2),0_12px_28px_-4px_rgba(15,23,42,0.32),0_6px_12px_-2px_rgba(15,23,42,0.18)] border-b border-emerald-500/40">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Логотип */}
-        <Link href="/" className="flex items-center gap-1.5 sm:gap-2 text-xl md:text-[27px] font-bold text-slate-950 hover:text-emerald-950 transition-colors shrink-0">
+        <Link href="/" className="relative inline-flex items-center text-xl md:text-[27px] font-bold text-slate-950 hover:text-emerald-950 transition-colors shrink-0">
             <img
               src="/images/header-sneaker.png"
               alt="SneakerStore Logo"
-              className="-ml-3 md:-ml-8 sm:-ml-6 -my-3 h-[68px] w-[68px] sm:h-[76px] sm:w-[76px] object-contain shrink-0 mix-blend-multiply rounded-lg"
+              className="max-md:absolute max-md:left-[72px] max-md:top-[64%] max-md:translate-y-[-38%] max-md:pointer-events-none max-md:z-10 -ml-3 md:-ml-8 sm:-ml-6 -my-3 h-[70px] w-[70px] sm:h-[78px] sm:w-[78px] object-contain shrink-0 mix-blend-multiply rounded-lg"
             />
-            <span>SneakerStore</span>
+            <span>Sneaker</span>
+            <span className="max-md:ml-[44px] md:ml-0">Store</span>
         </Link>
 
         {/* Навигация (десктоп) */}
@@ -59,13 +60,13 @@ export default function Header() {
           {/* Иконка избранного */}
           <Link
             href="/wishlist"
-            className="relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-900 stroke-[2.2] hover:text-emerald-950"
+            className="h-9 inline-flex items-center justify-center relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-900 stroke-[2.2] hover:text-emerald-950"
             aria-label={t("wishlist")}
             title={t("wishlist")}
           >
-            <span className="text-lg font-semibold text-slate-900 drop-shadow-xs">🤍</span>
+            <span className="text-lg font-semibold text-slate-900 drop-shadow-xs leading-none">🤍</span>
             {isWishlistReady && totalWishlist > 0 && (
-              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="absolute top-0.5 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {totalWishlist > 99 ? "99+" : totalWishlist}
               </span>
             )}
@@ -74,13 +75,13 @@ export default function Header() {
           {/* Иконка корзины (открывает Drawer) */}
           <button
             onClick={() => setIsCartOpen(true)}
-            className="relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-950 hover:text-emerald-950 font-bold stroke-[2.2]"
+            className="h-9 inline-flex items-center justify-center relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-950 hover:text-emerald-950 font-bold stroke-[2.2]"
             aria-label={t("cart")}
             title={t("cart")}
           >
-            <span className="text-xl text-slate-950 stroke-[2.2] font-black drop-shadow-xs">🛒</span>
+            <span className="text-xl text-slate-950 stroke-[2.2] font-black drop-shadow-xs leading-none">🛒</span>
             {isCartReady && totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 bg-slate-950 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="absolute top-0.5 -right-1 bg-slate-950 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {totalItems > 99 ? "99+" : totalItems}
               </span>
             )}
@@ -91,13 +92,13 @@ export default function Header() {
         <div className="flex md:hidden items-center gap-2 shrink-0">
           <Link
             href="/wishlist"
-            className="relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-900"
+            className="h-9 inline-flex items-center justify-center relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-900"
             aria-label={t("wishlist")}
             title={t("wishlist")}
           >
-            <span className="text-base">🤍</span>
+            <span className="text-base leading-none">🤍</span>
             {isWishlistReady && totalWishlist > 0 && (
-              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+              <span className="absolute top-0.5 -right-1 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                 {totalWishlist > 99 ? "99+" : totalWishlist}
               </span>
             )}
@@ -105,13 +106,13 @@ export default function Header() {
 
           <button
             onClick={() => setIsCartOpen(true)}
-            className="relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-950"
+            className="h-9 inline-flex items-center justify-center relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-950"
             aria-label={t("cart")}
             title={t("cart")}
           >
-            <span className="text-lg">🛒</span>
+            <span className="text-lg leading-none">🛒</span>
             {isCartReady && totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 bg-slate-950 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+              <span className="absolute top-0.5 -right-1 bg-slate-950 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                 {totalItems > 99 ? "99+" : totalItems}
               </span>
             )}
@@ -135,36 +136,38 @@ export default function Header() {
           mobileMenuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
         }`}
       >
-        <div className="overflow-hidden px-4 py-4">
-          <div className="space-y-4">
+        <div className="overflow-hidden px-4 py-1.5 pb-1.5">
+          <div className="space-y-1.5">
             <div className="w-full">
-              <LiveSearch />
+              <div className="py-0.5">
+                <LiveSearch />
+              </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-emerald-600/40 text-sm font-semibold text-slate-950">
+            <div className="grid grid-cols-2 gap-1 pt-1 border-t border-emerald-600/40 text-xs sm:text-sm font-semibold text-slate-950">
               <Link
                 href="/"
                 onClick={handleCloseMobile}
-                className="py-1.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 text-center transition-colors shadow-sm font-bold text-slate-950"
+                className="py-0.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 text-center transition-colors shadow-sm font-bold text-slate-950"
               >
                 {t("home")}
               </Link>
               <Link
                 href="/products"
                 onClick={handleCloseMobile}
-                className="py-1.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 text-center transition-colors shadow-sm font-bold text-slate-950"
+                className="py-0.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 text-center transition-colors shadow-sm font-bold text-slate-950"
               >
                 {t("catalog")}
               </Link>
               <Link
                 href="/wishlist"
                 onClick={handleCloseMobile}
-                className="py-1.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 flex items-center justify-center gap-2 transition-colors shadow-sm font-bold text-slate-950"
+                className="py-0.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 flex items-center justify-center gap-1.5 transition-colors shadow-sm font-bold text-slate-950"
               >
                 <span>🤍</span>
                 <span>{t("wishlist")}</span>
                 {isWishlistReady && totalWishlist > 0 && (
-                  <span className="bg-red-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">
+                  <span className="bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
                     {totalWishlist}
                   </span>
                 )}
@@ -172,23 +175,25 @@ export default function Header() {
               <Link
                 href="/cart"
                 onClick={handleCloseMobile}
-                className="py-1.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 flex items-center justify-center gap-2 transition-colors shadow-sm font-bold text-slate-950"
+                className="py-0.5 px-3 bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 flex items-center justify-center gap-1.5 transition-colors shadow-sm font-bold text-slate-950"
               >
                 <span>🛒</span>
                 <span>{t("cart")}</span>
                 {isCartReady && totalItems > 0 && (
-                  <span className="bg-slate-950 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">
+                  <span className="bg-slate-950 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
                     {totalItems}
                   </span>
                 )}
               </Link>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-emerald-600/40">
-              <span className="text-xs font-bold text-slate-900 uppercase tracking-wide">
+            <div className="flex items-center justify-between mt-0.5 pt-1 pb-0 border-t border-emerald-600/40">
+              <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wide">
                 Язык / Мова:
               </span>
-              <LanguageSwitcher />
+              <div className="scale-95 origin-right [&_button]:py-0 [&_button]:px-2 [&_button]:h-6 [&_button]:leading-none [&_button]:text-xs">
+                <LanguageSwitcher />
+              </div>
             </div>
           </div>
         </div>

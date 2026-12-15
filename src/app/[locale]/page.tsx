@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/prisma";
+import HomeCartButton from "@/components/home/HomeCartButton";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -91,19 +92,12 @@ export default async function HomePage({ params }: Props) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-4">
           <Link
             href="/products"
-            className="inline-flex items-center justify-center px-8 py-1.5 md:py-3 bg-black text-white font-medium rounded-xl hover:bg-gray-800 transition-colors shadow-md text-base"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-1.5 md:py-3 bg-[linear-gradient(120deg,#38bdf8_0%,#7dd3fc_14%,#bae6fd_26%,#e0f2fe_36%,#ffffff_48%,#d1fae5_68%,#6ee7b7_100%)] text-slate-950 font-semibold rounded-xl hover:opacity-95 transition-all shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-2px_4px_rgba(6,78,59,0.2),0_12px_28px_-4px_rgba(15,23,42,0.32),0_6px_12px_-2px_rgba(15,23,42,0.18)] border border-emerald-500/40 text-base"
           >
             {tCommon("catalog")}
           </Link>
 
-          <Link
-            href="/cart"
-            className="inline-flex items-center justify-center w-[40px] h-[40px] md:w-[56px] md:h-[56px] p-1 bg-emerald-200 hover:bg-emerald-300 border-2 border-emerald-400 rounded-xl transition-colors shadow-md text-[#000000]"
-            aria-label={tCommon("cart")}
-            title={tCommon("cart")}
-          >
-            <span className="text-[26px] md:text-[36px] leading-none text-[#000000] font-black stroke-[3.5] drop-shadow-md">🛒</span>
-          </Link>
+          <HomeCartButton ariaLabel={tCommon("cart")} />
         </div>
       </div>
     </div>
