@@ -87,7 +87,7 @@ export default function LiveSearch() {
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => { if (query.trim() && results.length > 0) setIsOpen(true); }}
           placeholder={t("placeholder")}
-          className="w-full bg-white/80 border border-emerald-500/40 rounded-full pl-4 pr-10 py-2 text-xs md:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:bg-white focus:border-slate-950 transition-all shadow-inner"
+          className="w-full bg-white/80 border border-emerald-500/40 rounded-full pl-4 pr-10 py-1.5 md:py-2 text-xs md:text-sm text-slate-950 placeholder-slate-500 focus:outline-none focus:bg-white focus:border-slate-950 transition-all shadow-inner"
         />
         <div className="absolute right-3 flex items-center gap-1.5 text-slate-500">
           {isLoading && <span className="w-3.5 h-3.5 border-2 border-slate-600 border-t-transparent rounded-full animate-spin" />}
