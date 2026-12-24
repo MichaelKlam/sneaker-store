@@ -23,8 +23,8 @@ export default function Header() {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Логотип */}
         <Link href="/" className="max-md:inline-flex max-md:items-center md:inline-flex md:items-center text-xl md:text-[27px] font-bold text-slate-950 hover:text-emerald-950 transition-colors shrink-0">
-            <span className="max-md:order-1 md:order-1">Sneaker</span>
-            <span className="max-md:order-3 md:order-2 ml-0 md:ml-0 md:pl-0">Store</span>
+            <span className="max-md:order-1 md:order-1 max-md:-mr-1.5">Sneaker</span>
+            <span className="max-md:order-3 md:order-2 max-md:-ml-0.5 md:ml-0 md:pl-0">Store</span>
             <img
               src="/images/header-sneaker.png"
               alt="SneakerStore Logo"
@@ -77,11 +77,15 @@ export default function Header() {
           {/* Иконка корзины (открывает Drawer) */}
           <button
             onClick={() => setIsCartOpen(true)}
-            className="h-9 inline-flex items-center justify-center relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-950 hover:text-emerald-950 font-bold stroke-[2.2]"
+            className="h-9 inline-flex items-center justify-center relative p-2 hover:bg-white/60 rounded-full transition-colors text-black hover:text-emerald-950 font-bold"
             aria-label={t("cart")}
             title={t("cart")}
           >
-            <span className="text-xl text-slate-950 stroke-[2.2] font-black drop-shadow-xs leading-none">🛒</span>
+            <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="#000000" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
             {isCartReady && totalItems > 0 && (
               <span className="absolute top-0.5 -right-1 bg-slate-950 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
                 {totalItems > 99 ? "99+" : totalItems}
@@ -110,11 +114,15 @@ export default function Header() {
 
           <button
             onClick={() => setIsCartOpen(true)}
-            className="h-9 inline-flex items-center justify-center relative p-2 hover:bg-white/60 rounded-full transition-colors text-slate-950"
+            className="h-9 inline-flex items-center justify-center relative p-2 hover:bg-white/60 rounded-full transition-colors text-[#000000]"
             aria-label={t("cart")}
             title={t("cart")}
           >
-            <span className="text-lg leading-none">🛒</span>
+            <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="#000000" strokeWidth={1.45} strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
             {isCartReady && totalItems > 0 && (
               <span className="absolute top-0.5 -right-1 bg-slate-950 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                 {totalItems > 99 ? "99+" : totalItems}
@@ -124,12 +132,21 @@ export default function Header() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl bg-white/80 border border-emerald-500/30 text-slate-950 hover:bg-white transition-colors"
+            className="h-9 w-9 inline-flex items-center justify-center p-0 rounded-xl bg-white/80 border border-emerald-500/30 text-slate-950 hover:bg-white transition-colors"
             aria-label="Toggle menu"
           >
-            <span className="text-xl font-bold">
-              {mobileMenuOpen ? "✕" : "☰"}
-            </span>
+            {mobileMenuOpen ? (
+              <svg viewBox="0 0 24 24" className="w-5 h-5 block" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" className="w-5 h-5 block" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+            )}
           </button>
         </div>
       </div>
@@ -148,31 +165,31 @@ export default function Header() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-1 pt-0.5 border-t border-emerald-600/40 text-xs sm:text-sm font-semibold text-slate-950">
+            <div className="grid grid-cols-2 gap-1 pt-0.5 border-t border-emerald-600/40 text-xs sm:text-sm font-medium text-black">
               <Link
                 href="/"
                 onClick={handleCloseMobile}
-                className="py-0.5 relative w-full flex items-center justify-center bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 transition-colors shadow-sm font-bold text-slate-950"
+                className="py-0.5 relative w-full flex items-center justify-center bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 transition-colors shadow-sm font-medium text-black"
               >
-                <span className="w-32 flex items-center justify-start gap-2 whitespace-nowrap">
+                <span className="w-32 flex items-center justify-start gap-2 whitespace-nowrap pl-[12%]">
                   <span>{t("home")}</span>
                 </span>
               </Link>
               <Link
                 href="/products"
                 onClick={handleCloseMobile}
-                className="py-0.5 relative w-full flex items-center justify-center bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 transition-colors shadow-sm font-bold text-slate-950"
+                className="py-0.5 relative w-full flex items-center justify-center bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 transition-colors shadow-sm font-medium text-black"
               >
-                <span className="w-32 flex items-center justify-start gap-2 whitespace-nowrap">
+                <span className="w-32 flex items-center justify-start gap-2 whitespace-nowrap pl-[12%]">
                   <span>{t("catalog")}</span>
                 </span>
               </Link>
               <Link
                 href="/wishlist"
                 onClick={handleCloseMobile}
-                className="py-0.5 relative w-full flex items-center justify-center bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 transition-colors shadow-sm font-bold text-slate-950"
+                className="py-0.5 relative w-full flex items-center justify-center bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 transition-colors shadow-sm font-medium text-black"
               >
-                <span className="w-32 flex items-center justify-start gap-2 whitespace-nowrap">
+                <span className="w-32 flex items-center justify-start gap-2 whitespace-nowrap pl-[12%]">
                   <span>{t("wishlist")}</span>
                   <svg viewBox="0 0 24 24" className="w-4 h-4" fill="#f59e0b" stroke="none" strokeWidth={0}>
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -187,11 +204,15 @@ export default function Header() {
               <Link
                 href="/cart"
                 onClick={handleCloseMobile}
-                className="py-0.5 relative w-full flex items-center justify-center bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 transition-colors shadow-sm font-bold text-slate-950"
+                className="py-0.5 relative w-full flex items-center justify-center bg-emerald-200/90 hover:bg-emerald-300 rounded-xl border border-emerald-600/40 transition-colors shadow-sm font-medium text-black"
               >
-                <span className="w-32 flex items-center justify-start gap-2 whitespace-nowrap">
+                <span className="w-32 flex items-center justify-start gap-2 whitespace-nowrap pl-[12%]">
                   <span>{t("cart")}</span>
-                  <span>🛒</span>
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
                 </span>
                 {isCartReady && totalItems > 0 && (
                   <span className="absolute right-2.5 bg-slate-950 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
@@ -201,14 +222,12 @@ export default function Header() {
               </Link>
             </div>
 
-            <div className="flex items-center justify-center h-5 mt-0.5 pt-0.5 pb-0 border-t border-emerald-600/40">
-              <div className="w-32 flex items-center justify-start gap-2 whitespace-nowrap leading-none">
-                <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wide">
-                  Язык / Мова:
-                </span>
-                <div className="scale-95 origin-left [&_button]:py-0 [&_button]:px-1 [&_button]:h-4 [&_button]:leading-none [&_button]:text-xs [&_.gap-1]:gap-0.5">
-                  <LanguageSwitcher />
-                </div>
+            <div className="w-full flex items-center justify-between h-5 mt-0.5 pt-0.5 pb-0 px-2 border-t border-emerald-600/40">
+              <span className="text-[11px] font-normal text-slate-900 uppercase tracking-wide">
+                Язык / Мова:
+              </span>
+              <div className="scale-95 origin-right [&_button]:py-0 [&_button]:px-1 [&_button]:h-4 [&_button]:leading-none [&_button]:text-xs [&_.gap-1]:gap-0.5">
+                <LanguageSwitcher />
               </div>
             </div>
           </div>
